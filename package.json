@@ -13,7 +13,7 @@
     "test": "npm run test:back"
   },
   "dependencies": {
-    "@neon/config": "^1.14.6",
+    "@neon/config": "^1.14.8",
     "@neon/env": "^2.1.9"
   }
 }
