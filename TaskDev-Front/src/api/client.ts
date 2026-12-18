@@ -115,7 +115,10 @@ class ApiClient {
   }
 
   private async throwError(res: Response): Promise<never> {
-    let message = `Erro ${res.status}`
+    const temporarilyUnavailable = [502, 503, 504].includes(res.status)
+    let message = temporarilyUnavailable
+      ? 'O servidor está temporariamente indisponível. Tente novamente em alguns instantes.'
+      : `Erro ${res.status}`
     try {
       const data = await res.json()
       message = data.message || message
